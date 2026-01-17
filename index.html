@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Legacy</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { 
+            text-align: center; 
+            background: radial-gradient(circle, #1a1a1a, #0d0d0d); 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #rank { color: #aaa; font-style: italic; }
+        #coins { font-size: 2.5em; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        #clicker { 
+            font-size: 120px; 
+            cursor: pointer; 
+            user-select: none; 
+            transition: transform 0.1s;
+            margin: 20px 0;
+        }
+        #clicker:active { transform: scale(0.9); }
+        .save-msg { font-size: 0.8em; color: #555; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1>Divine Legacy</h1>
+        <p>Livello: <span id="rank">Ombra</span> 👤</p>
+        <div id="coins">0</div>
+        <p>Drachma Coin</p>
+        
+        <div id="clicker">ᛡ</div>
+        
+        <div class="save-msg" id="status">Sincronizzato con l'Olimpo...</div>
+    </div>
+
+    <script>
+        // Inizializzazione Telegram
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Espande l'app a tutto schermo
+
+        // Caricamento dati salvati (LocalStorage)
+        let coins = parseInt(localStorage.getItem('divine_legacy_coins')) || 0;
+        const coinDisplay = document.getElementById('coins');
+        const clicker = document.getElementById('clicker');
+        const statusMsg = document.getElementById('status');
+
+        // Mostra le monete salvate all'avvio
+        coinDisplay.innerText = coins;
+
+        // Logica del click
+        clicker.onclick = () => {
+            coins++;
+            coinDisplay.innerText = coins;
+        };
+
+        // Funzione di salvataggio automatico
+        function saveGame() {
+            localStorage.setItem('divine_legacy_coins', coins);
+            statusMsg.innerText = "Progressi salvati nell'Olimpo! 🏛️";
+            setTimeout(() => {
+                statusMsg.innerText = "In attesa di nuovi sacrifici...";
+            }, 2000);
+        }
+
+        // Timer di salvataggio: ogni 5 secondi (5000ms)
+        setInterval(saveGame, 5000);
+    </script>
+</body>
+  </html>
